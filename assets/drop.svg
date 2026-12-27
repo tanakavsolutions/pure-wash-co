@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" viewBox="0 0 40 48" fill="none">
+  <defs><linearGradient id="water" x2=".65" y2="1"><stop stop-color="#a0efff"/><stop offset=".54" stop-color="#24dcff"/><stop offset="1" stop-color="#0089ec"/></linearGradient></defs>
+  <path d="M20 1C16 8 2 21 2 29a18 18 0 1 0 36 0C38 19 25 8 20 1Z" fill="url(#water)"/>
+  <path d="M8 29c0-4 4-10 8-14-3 5-5 10-5 14 0 7 6 12 14 12C15 44 8 38 8 29Z" fill="#fff"/>
+  <path d="m26 16 1.8 5.3L33 23l-5.2 1.7L26 30l-1.8-5.3L19 23l5.2-1.7Z" fill="white"/>
+</svg>
