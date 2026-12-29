@@ -14,7 +14,7 @@ svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;st
 .skip{position:fixed;top:-10rem;left:1rem;z-index:10;background:white;color:var(--ink);padding:1rem}
 .skip:focus{top:1rem}
 .wrap{width:min(88%,1380px);margin:auto}
-.bar,nav,.call,.brand,.btn,.actions,.location,.endorsement a,.price-head,.discount-toggle,.rates a,.note,summary,.check,.foot-links{display:flex;align-items:center}
+.bar,nav,.call,.brand,.btn,.actions,.location,.endorsement a,.price-head,.discount-toggle,.note,summary,.check,.foot-links{display:flex;align-items:center}
 header{position:absolute;inset:0 0 auto;z-index:2;color:white}
 .bar{justify-content:space-between;gap:1rem;border-bottom:1px solid var(--rule);min-height:clamp(5rem,6.7vw,7rem)}
 .brand{font-size:clamp(1.27rem,1.9vw,2rem);font-weight:800;letter-spacing:-.055em;gap:.42em;white-space:nowrap}
@@ -58,12 +58,7 @@ small{display:block;font-size:.84rem;font-weight:500;color:#cee1ec}
 .discount-toggle input:checked+span{background:var(--deep)}
 .discount-toggle input:checked+span:after{transform:translateX(1.2rem)}
 .discount-toggle input:focus-visible+span{outline:3px solid #057fba;outline-offset:4px}
-.rates{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin:2.6rem 0 1.35rem}
-.rates a{gap:1rem;justify-content:space-between;font-size:clamp(1rem,1.42vw,1.45rem);font-weight:650;letter-spacing:-.03em;padding:1rem 2.5vw;margin:1.25rem 0;border-left:1px solid var(--line)}
-.rates a:first-child{padding-left:0;border:0}
-.rates a:last-child{padding-right:0}
-.rates strong{font-size:clamp(1.8rem,2.8vw,3.1rem);letter-spacing:-.05em}
-.rates a:hover,.rates [aria-current],.plain:hover{color:#087996}
+.plain:hover{color:#087996}
 .note,.lookup p,.local-guide p,details p{color:var(--muted)}
 .plain,details p a,.local-guide a{font-weight:700;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
 #offer{margin-top:1rem;color:var(--deep);font-weight:700}
@@ -148,7 +143,6 @@ footer p{margin-top:1rem;color:#b9cede;font-size:.875rem}
   .hero{min-height:0}
   .bar .call{border:0;padding:0;background:none}
   nav{font-size:.9rem;gap:1.1rem}
-  .rates a{gap:.5rem;padding-inline:1.5vw}
   .split,.localities{gap:6%}
   .explorer{grid-template-columns:42% 54%}
   .fields{grid-template-columns:1fr}
@@ -160,8 +154,6 @@ footer p{margin-top:1rem;color:#b9cede;font-size:.875rem}
   .hero .scene{object-position:65% center}
   .hero:after{background:linear-gradient(90deg,#041422dc,#04142277 64%,#05172726),linear-gradient(#06132199,transparent 60%,#061827af)}
   .price-head,.note{align-items:flex-start;flex-direction:column}
-  .rates{grid-template-columns:1fr;margin-top:1.3rem}
-  .rates a{padding:1rem 0;border:0;border-top:1px solid var(--line);margin:0;font-size:1.15rem}
   .split,.explorer,.localities{grid-template-columns:1fr;gap:2rem}
   .service-copy{display:contents}
   .explorer{display:flex;flex-direction:column;align-items:stretch;gap:0}
@@ -211,4 +203,28 @@ footer p{margin-top:1rem;color:#b9cede;font-size:.875rem}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*:after,*:before{animation:none!important;transition:none!important}
+}
+
+.price-intro{color:var(--muted);margin:1.25rem 0 1.7rem}
+.menu-prices{margin-bottom:1.3rem}
+.price-row,.price-labels{display:grid;grid-template-columns:2fr repeat(4,1fr);align-items:center;text-align:center}
+.price-labels{background:var(--ink);color:white;font-weight:750;padding-block:1rem;border-radius:16px 16px 0 0}
+.price-labels span:first-child,.price-row h3{text-align:left;padding-left:1.35rem}
+.price-row h3{font-size:clamp(1rem,1.45vw,1.35rem);line-height:1.25;letter-spacing:-.025em}
+.price-row{border-bottom:1px solid var(--line)}
+.price-row:nth-child(5){background:#e3f8ff}
+.price-row a{padding:1.05rem 0;font-size:clamp(1.1rem,1.7vw,1.7rem);font-variant-numeric:tabular-nums}
+.price-row a span{display:none}
+.price-row a:hover,.price-row a[aria-current]{background:var(--deep);color:white}
+#booking{min-width:0}
+#booking select{min-width:0}
+@media(max-width:780px){
+ .price-head{gap:.9rem}
+ .price-intro{margin:1rem 0}
+ .price-labels{display:none}
+ .price-row{grid-template-columns:repeat(4,1fr);padding:1rem 0 .55rem}
+ .price-row h3{grid-column:1/-1;padding:0 0 .4rem .55rem;font-size:1.16rem}
+ .price-row a{font-size:clamp(.93rem,4.4vw,1.3rem);padding:.28rem 0;letter-spacing:-.04em}
+ .price-row a span{display:block;font-size:clamp(.64rem,2.86vw,.87rem);letter-spacing:-.025em}
+ .price-row:nth-child(5){border-radius:10px}
 }

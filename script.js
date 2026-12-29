@@ -43,24 +43,38 @@ const discount = byId('discount');
 const rates = document.querySelectorAll('[data-size]');
 const town = byId('town');
 const money = value => '£' + (Number.isInteger(value) ? value : value.toFixed(2));
-const basePrices = {'Small car':80, 'Mid-size SUV':90, 'Large SUV':100};
+const service = byId('package');
+const catalog = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'][0].hasOfferCatalog;
+const amounts = new Map(catalog.itemListElement.map(offer => [offer.itemOffered.name, offer.price]));
+const full = 'Pure Full Valet';
+const chosen = () => service.selectedOptions[0].text;
+function estimate(name, vehicleSize) {
+  const price = amounts.get(name + ' (' + vehicleSize + ')');
+  if (price == null) return '';
+  return money(price * (poster.checked && name === full ? 0.75 : 1));
+}
 function refresh() {
   message.hidden = true;
   submit.hidden = false;
-  const multiplier = poster.checked ? 0.75 : 1;
+  poster.closest('label').hidden = chosen() !== full;
   if (discount) {
     discount.checked = poster.checked;
     byId('offer').hidden = !poster.checked;
   }
   rates.forEach(rate => {
-    rate.querySelector('strong').textContent = money(Number(rate.dataset.price) * multiplier);
-    if (rate.dataset.size === size.value) rate.setAttribute('aria-current','true');
+    const name = service.options[Number(rate.dataset.package)].text;
+    const display = estimate(name, rate.dataset.size);
+    rate.querySelector('strong').textContent = display;
+    rate.setAttribute('aria-label', [name, rate.dataset.size, display].join(', '));
+    if (rate.dataset.size === size.value && rate.dataset.package === service.value) rate.setAttribute('aria-current','true');
     else rate.removeAttribute('aria-current');
   });
-  const price = basePrices[size.value];
-  byId('estimate').textContent = price
-    ? 'Estimated full valet ' + money(price * multiplier) + (poster.checked ? ' with poster.' : '.') + ' Extras quoted separately.'
-    : 'We’ll confirm your price by message.';
+  const price = estimate(chosen(),size.value);
+  const term = chosen() === 'Pure Maintenance' ? 'Book within four weeks of a Pure Full Valet. ' : '';
+  const promo = poster.checked && chosen() === full;
+  byId('estimate').textContent = term + (price
+    ? 'Estimated price ' + price + (promo ? ' with poster. Mention any printed price below.' : '.') + ' Extras quoted separately.'
+    : 'We’ll confirm your price by message.');
 }
 discount?.addEventListener('change', () => {
   poster.checked = discount.checked;
@@ -68,6 +82,7 @@ discount?.addEventListener('change', () => {
 });
 rates.forEach(rate => rate.addEventListener('click', () => {
   size.value = rate.dataset.size;
+  service.value = rate.dataset.package;
   refresh();
 }));
 
@@ -110,10 +125,12 @@ form.addEventListener('submit', event => {
   const vehicle = byId('car').value.trim();
   const postcode = byId('postcode').value.trim().toUpperCase();
   const location = [town?.value.trim(), postcode].filter(Boolean).join(', ');
-  const category = size.value === 'Not sure' ? '' : ' (' + size.value.toLowerCase().replace('suv', 'SUV') + ')';
+  const category = size.value === 'Not sure' ? '' : ' (' + size.value + ')';
   draft.value = [
-    'Hi Pure Wash, could I book a full valet for my ' + vehicle + category + ' in ' + location + '?',
-    poster.checked ? 'I have a first-wash poster. Can I use the 25% discount?' : '',
+    'Hi Pure Wash, could I book ' + chosen() + ' for my ' + vehicle + category + ' in ' + location + '?',
+    estimate(chosen(),size.value) ? 'The website estimate is ' + estimate(chosen(),size.value) + ' before extras.' : '',
+    chosen() === 'Pure Maintenance' ? 'Please check that my last Full Valet qualifies for the four-week rate.' : '',
+    poster.checked && chosen() === full ? 'I have a first-wash poster. Can I use the 25% discount?' : '',
     byId('notes').value.trim(),
     'Please confirm the price and your next available date. Thanks!'
   ].filter(Boolean).join('\n');
