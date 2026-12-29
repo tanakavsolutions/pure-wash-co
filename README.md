@@ -1,6 +1,6 @@
 # Pure Wash Co
 
-Static site for the Maybole mobile valeting service in South Ayrshire. GitHub Pages serves the main branch at https://tanakavsolutions.github.io/pure-wash-co/.
+Static site for the Maybole mobile valeting service in South Ayrshire. GitHub Pages serves the main branch at https://purewashco.uk/.
 
 The interactive car adapts the free [Veyra design](https://www.motionsites.ai/design/veyra-electric) by MotionSites. The Manrope font is distributed with its SIL Open Font License in assets.
 

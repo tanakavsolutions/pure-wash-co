@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tanakavsolutions.github.io/pure-wash-co/sitemap.xml
+Sitemap: https://purewashco.uk/sitemap.xml
