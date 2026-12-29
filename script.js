@@ -53,6 +53,14 @@ function estimate(name, vehicleSize) {
   if (price == null) return '';
   return money(price * (poster.checked && name === full ? 0.75 : 1));
 }
+function voucherSelected() {
+  return byId('voucher')?.checked && !poster.checked && chosen() !== 'Pure Maintenance';
+}
+function bookingEstimate() {
+  const price = amounts.get(chosen() + ' (' + size.value + ')');
+  if (price == null) return '';
+  return voucherSelected() ? money(price - 15) : estimate(chosen(), size.value);
+}
 function refresh() {
   message.hidden = true;
   submit.hidden = false;
@@ -69,11 +77,11 @@ function refresh() {
     if (rate.dataset.size === size.value && rate.dataset.package === service.value) rate.setAttribute('aria-current','true');
     else rate.removeAttribute('aria-current');
   });
-  const price = estimate(chosen(),size.value);
+  const price = bookingEstimate();
   const term = chosen() === 'Pure Maintenance' ? 'Book within four weeks of a Pure Full Valet. ' : '';
   const promo = poster.checked && chosen() === full;
   byId('estimate').textContent = term + (price
-    ? 'Estimated price ' + price + (promo ? ' with poster. Mention any printed price below.' : '.') + ' Extras quoted separately.'
+    ? 'Estimated price ' + price + (voucherSelected() ? ' with your £15 voucher, subject to confirmation.' : promo ? ' with poster. Mention any printed price below.' : '.') + ' Extras quoted separately.'
     : 'We’ll confirm your price by message.');
 }
 discount?.addEventListener('change', () => {
@@ -128,9 +136,10 @@ form.addEventListener('submit', event => {
   const category = size.value === 'Not sure' ? '' : ' (' + size.value + ')';
   draft.value = [
     'Hi Pure Wash, could I book ' + chosen() + ' for my ' + vehicle + category + ' in ' + location + '?',
-    estimate(chosen(),size.value) ? 'The website estimate is ' + estimate(chosen(),size.value) + ' before extras.' : '',
+    bookingEstimate() ? 'The website estimate is ' + bookingEstimate() + (voucherSelected() ? ' including the £15 voucher' : '') + ' before extras.' : '',
     chosen() === 'Pure Maintenance' ? 'Please check that my last Full Valet qualifies for the four-week rate.' : '',
     poster.checked && chosen() === full ? 'I have a first-wash poster. Can I use the 25% discount?' : '',
+    voucherSelected() ? 'I have a £15 first-wash voucher. Can you check my voucher and confirm the discounted price?' : '',
     byId('notes').value.trim(),
     'Please confirm the price and your next available date. Thanks!'
   ].filter(Boolean).join('\n');
