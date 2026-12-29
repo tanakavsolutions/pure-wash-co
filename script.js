@@ -136,6 +136,11 @@ form.addEventListener('submit', event => {
   ].filter(Boolean).join('\n');
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   byId('text-link').href = 'sms:+447721562658' + (apple ? '&' : '?') + 'body=' + encodeURIComponent(draft.value);
+  const email = byId('email-link');
+  if (email) {
+    email.href = 'mailto:info@purewashco.uk?subject=' + encodeURIComponent('Booking enquiry – ' + chosen())
+      + '&body=' + encodeURIComponent(draft.value.replace(/\n/g, '\r\n'));
+  }
   statusLine.textContent = instructions;
   submit.hidden = true;
   message.hidden = false;
